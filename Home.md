@@ -22,6 +22,10 @@ deliberately in parity — see [Helm-vs-Kustomize](Helm-vs-Kustomize).
 | [Probes](Probes) | Liveness/readiness/startup semantics and the current timings |
 | [Cheatsheet](Cheatsheet) | Day-2 commands (logs, exec, port-forward, diffs, secret inspection) |
 | [Helm-vs-Kustomize](Helm-vs-Kustomize) | Why both exist, parity rules, pitfalls |
+| [Tools-Overview](Tools-Overview) | Helm, Kustomize, and monitoring concepts and trade-offs |
+| [Development-Deployment](Development-Deployment) | Ordered development deployment runbook |
+| [Staging-Deployment](Staging-Deployment) | Ordered staging deployment and blue-green practice |
+| [Production-Deployment](Production-Deployment) | Ordered production deployment and blue-green promotion |
 
 ## Repository layout
 
@@ -35,7 +39,7 @@ staging/
   80-rbac.yaml
 production/           # same shape as staging + TLS + dashboard auth, no RBAC
   01-doppler-secrets.yaml in each env # 4 DopplerSecret objects
-  README.md in each env              # copy-paste runbook, commands in order
+  README.md in each env              # one-line pointer to the Wiki runbook
 ```
 
 ## Environments at a glance
@@ -62,9 +66,9 @@ production/           # same shape as staging + TLS + dashboard auth, no RBAC
   `production/`; see [RBAC-and-Access](RBAC-and-Access).
 - **Sync is manual.** ArgoCD applies what is committed; no `automated` sync
   policy is configured.
-- **Read the environment runbook first** (`development/README.md`,
-  `staging/README.md`, `production/README.md`). They list every command in
-  order, the expected output and the failure checks.
+- **Read the environment runbook first**: [Development-Deployment](Development-Deployment),
+  [Staging-Deployment](Staging-Deployment), or [Production-Deployment](Production-Deployment).
+  They list commands in order, expected output, and failure checks.
 
 ## Related repositories
 

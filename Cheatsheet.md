@@ -29,9 +29,11 @@ ssh "$K8S_CP_CONN" -- "kubectl get hpa -n $NS"
 
 ## Logs
 
-`kubectl logs` accepts a label selector, so one invocation tails every matching
-pod in parallel. `--max-log-requests` must cover the pod count (24 pods in
-production with both colors).
+`kubectl logs` accepts one resource or selector per invocation; a label selector
+is the idiomatic way to tail all services together. Every Deployment carries the
+`app.kubernetes.io/part-of=astrolumina` label, with `variant=blue|green` in
+staging/production. `--prefix` prepends each line with its pod name.
+`--max-log-requests` must cover the pod count (24+ pods when both colors run).
 
 ```bash
 # everything in the namespace
@@ -97,6 +99,16 @@ ssh "$K8S_CP_CONN" -- "kubectl describe dopplersecret astrolumina-staging-paymen
 ```
 
 Never paste a decoded secret into a ticket, chat or commit.
+
+When you need to inspect one value for a local check, decode it on the
+control plane and do not copy the output elsewhere:
+
+```bash
+ssh "$K8S_CP_CONN" -- "kubectl get secret env-frontend-secrets -n astrolumina-development -o jsonpath='{.data.STRIPE_PK}' | base64 -d; echo"
+```
+
+The trailing `; echo` adds the newline omitted by `base64 -d`. Treat the
+decoded value as sensitive: read it, use it, and forget it.
 
 ## Blue-green
 
