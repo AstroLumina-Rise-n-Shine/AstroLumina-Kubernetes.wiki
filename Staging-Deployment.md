@@ -225,7 +225,7 @@ Verify the sync (prints only the first 8 chars of one key):
 ```bash
 ssh "$K8S_CP_CONN" -- "kubectl get dopplersecrets -n doppler-operator-system"
 ssh "$K8S_CP_CONN" -- "kubectl describe dopplersecret astrolumina-staging-payment-api -n doppler-operator-system"
-ssh "$K8S_CP_CONN" -- "kubectl get secret env-payment-api-secrets -n astrolumina-staging -o jsonpath='{.data.STRIPE_SK}' | base64 -d | cut -c1-8"
+ssh "$K8S_CP_CONN" -- "kubectl get secret env-payment-api-secrets -n astrolumina-staging -o jsonpath='{.data.REVOLUT_PAY_SECRET_KEY}' | base64 -d | cut -c1-8"
 ```
 
 Expected: no errors on `describe`; the key starts with `sk_test_` (staging

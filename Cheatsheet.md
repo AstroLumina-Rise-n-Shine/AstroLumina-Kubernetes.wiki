@@ -91,7 +91,7 @@ ssh "$K8S_CP_CONN" -- "kubectl rollout status deploy/frontend-blue -n $NS --time
 ssh "$K8S_CP_CONN" -- "kubectl get secret env-frontend-secrets -n $NS -o json | python3 -c 'import json,sys; print(sorted(json.load(sys.stdin)[\"data\"]))'"
 
 # one value, first 8 chars — verification only
-ssh "$K8S_CP_CONN" -- "kubectl get secret env-payment-api-secrets -n $NS -o jsonpath='{.data.STRIPE_SK}' | base64 -d | cut -c1-8"
+ssh "$K8S_CP_CONN" -- "kubectl get secret env-payment-api-secrets -n $NS -o jsonpath='{.data.REVOLUT_PAY_SECRET_KEY}' | base64 -d | cut -c1-8"
 
 # Doppler sync status
 ssh "$K8S_CP_CONN" -- "kubectl get dopplersecrets -n doppler-operator-system"
@@ -104,7 +104,7 @@ When you need to inspect one value for a local check, decode it on the
 control plane and do not copy the output elsewhere:
 
 ```bash
-ssh "$K8S_CP_CONN" -- "kubectl get secret env-frontend-secrets -n astrolumina-development -o jsonpath='{.data.STRIPE_PK}' | base64 -d; echo"
+ssh "$K8S_CP_CONN" -- "kubectl get secret env-frontend-secrets -n astrolumina-development -o jsonpath='{.data.REVOLUT_PAY_PUBLIC_KEY}' | base64 -d; echo"
 ```
 
 The trailing `; echo` adds the newline omitted by `base64 -d`. Treat the

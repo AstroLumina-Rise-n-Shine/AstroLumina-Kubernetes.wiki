@@ -58,7 +58,7 @@ Three namespaces, identical workload code, different composition.
 - HTTP is not served: the production `IngressRoute` declares only the
   `websecure` entry point. The `to-https` middleware exists as a mirror of the
   Compose `:80` router but is attached to no production router.
-- Live Stripe keys come from the `prd` Doppler config. Verify a synced key
+- Live Revolut Pay keys come from the `prd` Doppler config. Verify a synced key
   starts with `sk_live_` — deploying `stg` values into production is the classic
   blue-green footgun the runbook calls out explicitly.
 - No human RBAC objects. See [RBAC-and-Access](RBAC-and-Access).

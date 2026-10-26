@@ -231,7 +231,7 @@ Expected: no errors in `describe` output. Then confirm a real value landed
 (prints only the first 8 chars, never paste full secrets in chat/logs):
 
 ```bash
-ssh "$K8S_CP_CONN" -- "kubectl get secret env-payment-api-secrets -n astrolumina-development -o jsonpath='{.data.STRIPE_SK}' | base64 -d | cut -c1-8"
+ssh "$K8S_CP_CONN" -- "kubectl get secret env-payment-api-secrets -n astrolumina-development -o jsonpath='{.data.REVOLUT_PAY_SECRET_KEY}' | base64 -d | cut -c1-8"
 ```
 
 Expected: `sk_test_` or `sk_live_`. Repeat the
